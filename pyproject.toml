@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=61", "wheel", "torch"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm265"
+version = "0.1.0"
+description = "Efficient Tensor Compression for Large Language Models - Weight Only Compression"
+readme = "README.md"
+requires-python = ">=3.8,<3.13"
+license = "Apache-2.0"
+authors = [
+    {name = "LLM.265 Contributors"}
+]
+keywords = ["tensor compression", "llm", "quantization", "nvenc", "quarot"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.20.0",
+    "tqdm",
+    "datasets",
+    "lm_eval[vllm]==0.4.2",
+    "sentencepiece",
+    "protobuf",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "numpy",
+    "scipy",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+    "flake8",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/llm265"
+Repository = "https://github.com/your-org/llm265"
+Documentation = "https://arxiv.org/abs/2407.00467"
+
+[project.scripts]
+llm265-compress = "llm265.utils.eval_compress_quarot_model_variable_bitrate_llama3:main"
+
+[tool.setuptools]
+packages = ["llm265", "llm265.quarot", "llm265.pipeline", "llm265.utils"]
+
+[tool.setuptools.package-dir]
+"llm265" = "pytorch_nvenc"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=6.0",
+    "black>=22.0",
+    "isort>=5.0",
+    "flake8>=4.0",
+]

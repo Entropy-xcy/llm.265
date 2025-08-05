@@ -1,0 +1,37 @@
+# Build artifacts
+build/
+*.egg-info/
+*.so
+*.o
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+.venv/
+.python-version
+
+# Results and logs
+results.json
+*.log
+*.out
+*.err
+
+# UV
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
